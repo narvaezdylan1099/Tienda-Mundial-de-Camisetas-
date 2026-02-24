@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda Mundial de Camisetas de Fútbol</title>
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#db4444;
+}
+
+header{
+  background:#222;
+  color:white;
+  text-align:center;
+  padding:25px 0;
+}
+
+header h1{
+  font-size:2.5rem;
+  margin:0;
+}
+
+header p{
+  margin:5px 0;
+  font-size:1.2rem;
+}
+
+nav{
+  background:#444;
+  text-align:center;
+  padding:10px;
+}
+
+nav a{
+  color:#fff;
+  margin:0 15px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a:hover{
+  text-decoration:underline;
+}
+
+/* Banner Inicio */
+#banner {
+  position:relative;
+  max-width:100%;
+  overflow:hidden;
+  height:400px;
+  margin-bottom:40px;
+}
+
+.slide {
+  display:none;
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:0;
+}
+
+.active-slide {
+  display:block;
+}
+
+.banner-text {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:white;
+  text-align:center;
+  background: rgba(255, 255, 255, 0.5);
+  padding:20px;
+  border-radius:10px;
+}
+
+.banner-text h2{
+  margin:0 0 10px 0;
+  font-size:2.5rem;
+}
+
+.banner-text a{
+  display:inline-block;
+  padding:10px 20px;
+  background:#d32f2f;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:5px;
+  margin-top:10px;
+}
+
+.banner-text a:hover{
+  background:#b71c1c;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+}
+
+h2{
+  text-align:center;
+  color:#333;
+  margin-bottom:20px;
+}
+
+/* Grid de productos */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  border-radius:8px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+}
+
+.card img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:10px;
+  height:300px;
+  object-fit:cover;
+}
+
+.price{
+  color:#d32f2f;
+  font-size:1.2rem;
+  font-weight:bold;
+}
+
+button{
+  background:#222;
+  color:white;
+  border:none;
+  padding:10px 15px;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+button:hover{
+  background:#d32f2f;
+}
+
+#cart{
+  position:fixed;
+  right:20px;
+  top:20px;
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  width:250px;
+}
+
+#cart h3{
+  margin-top:0;
+}
+
+#cart ul{
+  padding-left:20px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#222;
+  color:white;
+  margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<!-- Banner Inicio -->
+<div id="banner">
+  <img class="slide active-slide" src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/f/5/f5fffeaf6bacb2a76e3ce69ea18d18960e40a99ae9599213db45698c504b0b94.jpeg" alt="Liverpool">
+  <img class="slide" src="https://foot-star.com/wp-content/uploads/2025/06/Maillot-Real-Madrid-Domicile-2025-2026-Bellingham-1.jpg" alt="Real Madrid">
+  <img class="slide" src="https://footsoccerpro.co/wp-content/uploads/2025/07/Maillot-Match-Barca-Domicile-2025-2026-Raphinha-La-Liga-1.jpg" alt="Barcelona">
+  <img class="slide" src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/4/e/4e05866093e9935b2a7eb778423f2415068c9d3c4821b3c76a01bc9b1665ed3d.jpeg" alt="Boca Juniors">
+  <div class="banner-text">
+    <h2>Bienvenido a la Tienda Mundial de Camisetas</h2>
+    <a href="#equipaciones">🛒 Ir a la Tienda</a>
+  </div>
+</div>
+
+
+<!-- ... resto de tus productos ... -->
+</div>
+</div>
+
+<!-- Modales y scripts de carrito y pago -->
+<!-- ... aquí iría tu script existente ... -->
+
+<script>
+// Slider automático
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index){
+  slides.forEach((s, i) => {
+    s.classList.remove("active-slide");
+    if(i === index) s.classList.add("active-slide");
+  });
+}
+
+function nextSlide(){
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}
+
+setInterval(nextSlide, 4000); // cambia cada 4 segundos
+
+// Carrito (tu código existente)
+let total = 0;
+function addToCart(name, price) {
+  const list = document.getElementById("cart-items");
+  const item = document.createElement("li");
+  item.textContent = name + " - $" + price.toFixed(2);
+  list.appendChild(item);
+  total += price;
+  document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function checkout() {
+  if (total === 0) {
+    alert("Tu carrito está vacío");
+  } else {
+    document.getElementById("paymentModal").style.display = "flex";
+  }
+}
+
+function closePayment() {
+  document.getElementById("paymentModal").style.display = "none";
+}
+
+function processPayment() {
+  const name = document.getElementById("cardName").value;
+  const number = document.getElementById("cardNumber").value;
+  const date = document.getElementById("cardDate").value;
+  const cvv = document.getElementById("cardCVV").value;
+
+  if (name === "" || number.length < 12 || date === "" || cvv.length < 3) {
+    alert("Por favor completa correctamente los datos de la tarjeta");
+    return;
+  }
+
+  document.getElementById("paymentModal").style.display = "none";
+  document.getElementById("ratingModal").style.display = "flex";
+
+  document.getElementById("cart-items").innerHTML = "";
+  total = 0;
+  document.getElementById("total").textContent = "0";
+}
+
+function closeRating() {
+  document.getElementById("ratingModal").style.display = "none";
+}
+
+// Estrellas interactivas
+const stars = document.getElementById("stars");
+stars.innerHTML = "";
+for (let i = 1; i <= 5; i++) {
+  let star = document.createElement("span");
+  star.textContent = "★";
+  star.style.margin = "5px";
+  star.style.color = "black";
+  star.style.cursor = "pointer";
+  star.onclick = function () {
+    highlightStars(i);
+    document.getElementById("ratingText").textContent = "Has calificado con " + i + " estrellas ⭐";
+  };
+  stars.appendChild(star);
+}
+
+function highlightStars(count) {
+  const allStars = stars.querySelectorAll("span");
+  allStars.forEach((star, index) => {
+    star.style.color = index < count ? "gold" : "black";
+  });
+}
+</script>
+
+<footer>
+<p>© 2026 Tienda Mundial de Camisetas. Todos los derechos reservados.</p>
+</footer>
+
+
+<header>
+<h1>Tienda Mundial de Camisetas de Fútbol</h1>
+<p>Compra réplicas de tus equipos favoritos</p>
+</header>
+
+<nav>
+<a href="#equipaciones">Equipaciones</a>
+<a href="#contacto">Contacto: 0986508503</a>
+</nav>
+
+<div class="container">
+<h2 id="equipaciones">🔥 Equipaciones Disponibles: Dylan Narvaez</h2>
+<div class="grid">
+
+<!-- Liverpool -->
+<div class="card">
+<img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/f/5/f5fffeaf6bacb2a76e3ce69ea18d18960e40a99ae9599213db45698c504b0b94.jpeg" alt="Liverpool FC Home Kit">
+<h3>Liverpool FC - Local</h3>
+<p class="price">$52.99</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Liverpool Local',52.99)">Agregar al carrito</button>
+</div>
+
+<div class="card">
+<img src="https://foot-star.com/wp-content/uploads/2025/08/Maillot-Liverpool-Exterieur-2025-2026-EKITIKE-1.jpg" alt="Liverpool Away">
+<h3>Liverpool FC - Visitante</h3>
+<p class="price">$52.99</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Liverpool Visitante',52.99)">Agregar al carrito</button>
+</div>
+
+<!-- Real Madrid -->
+<div class="card">
+<img src="https://foot-star.com/wp-content/uploads/2025/06/Maillot-Real-Madrid-Domicile-2025-2026-Bellingham-1.jpg" alt="Real Madrid Home">
+<h3>Real Madrid - Local</h3>
+<p class="price">$45.00</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Real Madrid Local',45.00)">Agregar al carrito</button>
+</div>
+
+<div class="card">
+<img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/e/a/eabc92e9a78198326080623c76628f4edcb369df285b96942102b71e63aaed3b.jpeg" alt="Real Madrid Away">
+<h3>Real Madrid - Visitante</h3>
+<p class="price">$45.00</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Real Madrid Visitante',45.00)">Agregar al carrito</button>
+</div>
+
+<!-- Barcelona -->
+<div class="card">
+<img src="https://footsoccerpro.co/wp-content/uploads/2025/07/Maillot-Match-Barca-Domicile-2025-2026-Raphinha-La-Liga-1.jpg" alt="Barcelona Home">
+<h3>Barcelona - Local</h3>
+<p class="price">$50.00</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Barcelona Local',50.00)">Agregar al carrito</button>
+</div>
+
+<div class="card">
+<img src="https://footsoccerpro.co/wp-content/uploads/2025/08/Maillot-Barca-Exterieur-2025-2026-De-Jong-1.jpg" alt="Barcelona Away">
+<h3>Barcelona - Visitante</h3>
+<p class="price">$50.00</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Barcelona Visitante',50.00)">Agregar al carrito</button>
+</div>
+
+<!-- PSG -->
+<div class="card">
+<img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/c/8/c87dcc5f342b4ea6e7aa31c8724db6e0277e81ec55ceb7b9d860488d36dc24e6.jpeg" alt="PSG Home">
+<h3>PSG - Local</h3>
+<p class="price">$48.99</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('PSG Local',48.99)">Agregar al carrito</button>
+</div>
+
+<div class="card">
+<img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/5/5/55fe1952b950125a099beca8ce9b0804e9646bec680f415af4068f390e18e6b4.jpeg" alt="PSG Away">
+<h3>PSG - Visitante</h3>
+<p class="price">$48.99</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('PSG Visitante',48.99)">Agregar al carrito</button>
+</div>
+
+<!-- Manchester United -->
+<div class="card">
+<img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/abbf5437a995fd7cabd85bbbc7fdfb0f/d/4/d45a01b212c4e2edee671038b293eda92040bddd9e3a5ec7cc954cd4c5330443.jpeg"
+<h3>Manchester United - Local</h3>
+<p class="price">$55.00</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Manchester United Local',55.00)">Agregar al carrito</button>
+</div>
+
+<div class="card">
+<img src="https://images.footballfanatics.com/manchester-united/manchester-united-adidas-away-shirt-2025-26-with-b-fernandes-8-printing_ss5_p-203141125+u-jn1fhqcqfc1ct1revyrn+v-wmbz5gw3iraetlzvcrrp.jpg?_hv=2&w=600"
+<h3>Manchester United - Visitante</h3>
+<p class="price">$55.00</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Manchester United Visitante',55.00)">Agregar al carrito</button>
+</div>
+
+<!-- Bayern Munich -->
+<div class="card">
+<img src="https://foot-star.com/wp-content/uploads/2025/07/Maillot-Bayern-Munich-Domicile-2025-2026-Luis-Diaz-1.jpg"
+<h3>Bayern Munich - Local</h3>
+<p class="price">$53.00</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Bayern Munich Local',53.00)">Agregar al carrito</button>
+</div>
+
+<div class="card">
+<img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/c/c/cc100ac34cc6af8a6d49cd8d3c6d7792b53bed1129981cae2b198a881f04fa0a.jpeg"
+<h3>Bayern Munich - Visitante</h3>
+<p class="price">$53.00</p>
+<select class="size">
+  <option value="">Seleccionar talla</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select>
+<button onclick="addToCart('Bayern Munich Visitante',53.00)">Agregar al carrito</button>
+</div>
+
+<!-- Juventus Local -->
+<div class="card">
+  <img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/d/4/d49f9d91fb44b12835343c11a16754ba1f213586f5fc8ded20b84535e3e7b23f.jpeg"
+  <h3>Juventus - Local</h3>
+  <p class="price">$49.99</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Juventus Local',49.99)">Agregar al carrito</button>
+</div>
+
+<!-- Juventus Visitante -->
+<div class="card">
+  <img src="https://footdealer.co/wp-content/uploads/2025/07/Maillot-Juventus-Exterieur-2025-2026-Vlahovic-1-1.jpg"
+  <h3>Juventus - Visitante</h3>
+  <p class="price">$49.99</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Juventus Visitante',49.99)">Agregar al carrito</button>
+</div>
+
+<!-- Atlético Madrid Local -->
+<div class="card">
+  <img src="https://foot-star.com/wp-content/uploads/2025/06/Maillot-Atletico-Madrid-Domicile-2025-2026-Griezmann-1.jpg"
+  <h3>Atlético Madrid - Local</h3>
+  <p class="price">$47.50</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Atlético Madrid Local',47.50)">Agregar al carrito</button>
+</div>
+
+<!-- Atlético Madrid Visitante -->
+<div class="card">
+  <img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/4/d/4db879767557f3650fc7c344e53e96ece80421841f28da707004fefdee2871de.jpeg"
+  <h3>Atlético Madrid - Visitante</h3>
+  <p class="price">$47.50</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Atlético Madrid Visitante',47.50)">Agregar al carrito</button>
+</div>
+
+<!-- Chelsea Local -->
+<div class="card">
+  <img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/5/1/51d1e68555c7df5e03b07b54452fecb52175c1df97b5b2e738225eb8049ffdd6.jpeg"
+  <h3>Chelsea - Local</h3>
+  <p class="price">$46.00</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Chelsea Local',46.00)">Agregar al carrito</button>
+</div>
+
+<!-- Chelsea Visitante -->
+<div class="card">
+  <img src="https://footdealer.co/wp-content/uploads/2025/07/Maillot-Chelsea-Exterieur-2025-2026-Caicedo-1.jpg"
+  <h3>Chelsea - Visitante</h3>
+  <p class="price">$46.00</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Chelsea Visitante',46.00)">Agregar al carrito</button>
+</div>
+
+<!-- Borussia Dortmund Local -->
+<div class="card">
+  <img src="https://foot-star.com/wp-content/uploads/2025/08/Maillot-BVB-Dortmund-Domicile-2025-2026-Guirassy-1.jpg"
+  <h3>Borussia Dortmund - Local</h3>
+  <p class="price">$44.99</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Borussia Dortmund Local',44.99)">Agregar al carrito</button>
+</div>
+
+<!-- Borussia Dortmund Visitante -->
+<div class="card">
+  <img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/c/d/cdcbbb67fdc4431e45288d76502e6e5e9d9d216d974b0c628d79c11a5dbee2e6.jpeg"
+  <h3>Borussia Dortmund - Visitante</h3>
+  <p class="price">$44.99</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Borussia Dortmund Visitante',44.99)">Agregar al carrito</button>
+</div>
+
+<!-- Inter Milan Local -->
+<div class="card">
+  <img src="https://foot-star.com/wp-content/uploads/2025/06/Maillot-Inter-Milan-Domicile-2025-2026-Lautaro-1.jpg"
+  <h3>Inter Milan - Local</h3>
+  <p class="price">$50.00</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Inter Milan Local',50.00)">Agregar al carrito</button>
+</div>
+
+<!-- Inter Milan Visitante -->
+<div class="card">
+  <img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/4/1/41f5f14ee2ae94167247562be3c35672d7df7292e330abafe9041b3eaca3af84.jpeg"
+  <h3>Inter Milan - Visitante</h3>
+  <p class="price">$50.00</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Inter Milan Visitante',50.00)">Agregar al carrito</button>
+</div>
+
+<!-- Tottenham Hotspur Local -->
+<div class="card">
+  <img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/8/f/8f07c10779ff32ee33832f978fecd84a495f032802e65a906888b3ce592486b3.jpeg"
+  <h3>Tottenham Hotspur - Local</h3>
+  <p class="price">$46.50</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Tottenham Hotspur Local',46.50)">Agregar al carrito</button>
+</div>
+
+<!-- Tottenham Hotspur Visitante -->
+<div class="card">
+  <img src="https://cdn11.bigcommerce.com/s-5e8c3uvulz/images/stencil/original/products/32302/37383/37_van_de_Ven__71630.1750757821.jpg?c=1"
+  <h3>Tottenham Hotspur - Visitante</h3>
+  <p class="price">$46.50</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Tottenham Hotspur Visitante',46.50)">Agregar al carrito</button>
+</div>
+
+<!-- AS Roma Local -->
+<div class="card">
+  <img src="https://footdealer.co/wp-content/uploads/2025/07/Maillot-AS-Roma-Domicile-2025-2026-Dybala-1.jpg"
+  <h3>AS Roma - Local</h3>
+  <p class="price">$45.50</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('AS Roma Local',45.50)">Agregar al carrito</button>
+</div>
+
+<!-- AS Roma Visitante -->
+<div class="card">
+  <img src="https://foot-star.com/wp-content/uploads/2025/10/Maillot-AS-Roma-Exterieur-2025-2026-Dovbyk-1.jpg"
+  <h3>AS Roma - Visitante</h3>
+  <p class="price">$45.50</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('AS Roma Visitante',45.50)">Agregar al carrito</button>
+</div>
+
+<!-- Boca Juniors Local -->
+<div class="card">
+  <img src="https://static1.cdn-subsidesports.com/2/media/catalog/product/cache/38d4094f49a5c2931b615f53f1250097/4/e/4e05866093e9935b2a7eb778423f2415068c9d3c4821b3c76a01bc9b1665ed3d.jpeg"
+  <h3>Boca Juniors - Local</h3>
+  <p class="price">$48.00</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Boca Juniors Local',48.00)">Agregar al carrito</button>
+</div>
+
+<!-- Boca Juniors Visitante -->
+<div class="card">
+  <img src="https://images.footballfanatics.com/boca-juniors/boca-juniors-adidas-away-shirt-2025-26_ss5_p-202746931+u-099gcbdmj4ypdurihhln+v-jqgot5gsmobvkmzgvieg.jpg?_hv=2&w=600"
+  <h3>Boca Juniors - Visitante</h3>
+  <p class="price">$48.00</p>
+  <select class="size">
+    <option value="">Seleccionar talla</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+  <button onclick="addToCart('Boca Juniors Visitante',48.00)">Agregar al carrito</button>
+</div>>
+
+<!-- Carrito -->
+<div id="cart">
+<h3>🛒 Carrito</h3>
+<ul id="cart-items"></ul>
+<p><strong>Total: $<span id="total">0</span></strong></p>
+<button onclick="checkout()">Comprar</button>
+</div>
+
+<!-- Modal de Pago -->
+<div id="paymentModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center;">
+  <div style="background:white; padding:25px; border-radius:10px; width:350px;">
+    <h3>Pago con Tarjeta</h3>
+    <input type="text" id="cardName" placeholder="Nombre en la tarjeta" style="width:100%; padding:8px; margin:5px 0;">
+    <input type="text" id="cardNumber" placeholder="Número de tarjeta" style="width:100%; padding:8px; margin:5px 0;">
+    <input type="text" id="cardDate" placeholder="MM/AA" style="width:100%; padding:8px; margin:5px 0;">
+    <input type="text" id="cardCVV" placeholder="CVV" style="width:100%; padding:8px; margin:5px 0;">
+    <button onclick="processPayment()" style="width:100%; margin-top:10px;">Pagar</button>
+    <button onclick="closePayment()" style="width:100%; margin-top:5px; background:#999;">Cancelar</button>
+  </div>
+</div>
+
+<!-- Modal de Calificación -->
+<div id="ratingModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center;">
+  <div style="background:white; padding:25px; border-radius:10px; text-align:center;">
+    <h3>¡Gracias por tu compra!</h3>
+    <p id="ratingText"></p>
+    <button onclick="closeRating()" style="margin-top:10px;">Cerrar</button>
+  </div>
+</div>
+
+<script>
+let total = 0;
+
+function addToCart(name, price) {
+  const list = document.getElementById("cart-items");
+  const item = document.createElement("li");
+  item.textContent = name + " - $" + price.toFixed(2);
+  list.appendChild(item);
+  total += price;
+  document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function checkout() {
+  if (total === 0) {
+    alert("Tu carrito está vacío");
+  } else {
+    document.getElementById("paymentModal").style.display = "flex";
+  }
+}
+
+function closePayment() {
+  document.getElementById("paymentModal").style.display = "none";
+}
+
+function processPayment() {
+  const name = document.getElementById("cardName").value;
+  const number = document.getElementById("cardNumber").value;
+  const date = document.getElementById("cardDate").value;
+  const cvv = document.getElementById("cardCVV").value;
+
+  if (name === "" || number.length < 12 || date === "" || cvv.length < 3) {
+    alert("Por favor completa correctamente los datos de la tarjeta");
+    return;
+  }
+
+  document.getElementById("paymentModal").style.display = "none";
+  document.getElementById("ratingModal").style.display = "flex";
+
+  // Vaciar carrito y resetear total
+  document.getElementById("cart-items").innerHTML = "";
+  total = 0;
+  document.getElementById("total").textContent = "0";
+}
+
+function closeRating() {
+  document.getElementById("ratingModal").style.display = "none";
+}
+
+<footer>
+  <p>© 2026 Tienda Mundial de Camisetas. Todos los derechos reservados.</p>
+</footer>
+
+</script>
+
+</body>
+</html>
